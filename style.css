@@ -150,3 +150,14 @@ footer {
   color: var(--muted);
   border-top: 1px solid var(--rule);
 }
+
+/* Smaller headings and lists inside a section */
+h3 {
+  font-family: var(--heading-font);
+  font-weight: 600;
+  font-size: 1.4rem;
+  margin: 2.25rem 0 0.75rem;
+}
+.works { padding-left: 1.25rem; }
+.works li { margin-bottom: 0.4rem; }
+main a { color: var(--accent); }
