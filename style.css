@@ -101,14 +101,14 @@ h2::after {
 /* Photos */
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 2rem 1.5rem;
+  align-items: start;
 }
 figure { margin: 0; }
 figure img {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  height: auto;
   display: block;
   border-radius: 2px;
 }
@@ -149,4 +149,20 @@ footer {
   font-size: 0.9rem;
   color: var(--muted);
   border-top: 1px solid var(--rule);
+}
+
+/* Smaller headings and lists inside a section */
+h3 {
+  font-family: var(--heading-font);
+  font-weight: 600;
+  font-size: 1.4rem;
+  margin: 2.25rem 0 0.75rem;
+}
+.works { padding-left: 1.25rem; }
+.works li { margin-bottom: 0.4rem; }
+main a { color: var(--accent); }
+.credit {
+  display: block;
+  font-size: 0.8rem;
+  font-style: italic;
 }
