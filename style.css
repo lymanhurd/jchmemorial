@@ -56,8 +56,16 @@ h1 {
 .epigraph {
   max-width: 34rem;
   margin: 1.75rem auto 0;
-  font-style: italic;
   color: var(--accent);
+}
+.epigraph p { margin: 0; font-style: italic; }
+.epigraph cite {
+  display: block;
+  margin-top: 0.5rem;
+  font-style: normal;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
 }
 
 /* Section links */
