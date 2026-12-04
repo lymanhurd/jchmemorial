@@ -130,17 +130,6 @@ figcaption {
   text-align: center;
 }
 
-/* Memories */
-.intro, .share { text-align: center; color: var(--muted); }
-.memory {
-  margin: 2rem 0;
-  padding: 0 0 0 1.5rem;
-  border-left: 2px solid var(--rule);
-}
-.memory p { margin: 0 0 0.5rem; }
-.memory cite { font-style: normal; font-size: 0.95rem; color: var(--accent); }
-.memory cite::before { content: "\2014\00a0"; }
-
 /* Footer */
 footer {
   margin-top: 4rem;

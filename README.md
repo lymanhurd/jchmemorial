@@ -10,7 +10,7 @@ usually within a minute or two of a push.
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The page itself: bio, photos and memories. Placeholders are marked `[like this]`. |
+| `index.html` | The page itself: his life, his work and photos. Placeholders are marked `[like this]`. |
 | `style.css` | Colors, fonts and layout. The colors are at the top. |
 | `photos/` | Put images here. `portrait.jpg` is the round photo at the top; `photo-1.jpg`, `photo-2.jpg`… fill the gallery. |
 | `CNAME` | Tells GitHub Pages the site's domain. Leave it as is. |
