@@ -12,8 +12,10 @@ usually within a minute or two of a push.
 | --- | --- |
 | `index.html` | The page itself: his life, his work and photos. Placeholders are marked `[like this]`. |
 | `style.css` | Colors, fonts and layout. The colors are at the top. |
-| `photos/` | Put images here. `portrait.jpg` is the round photo at the top; `photo-1.jpg`, `photo-2.jpg`… fill the gallery. |
+| `photos/` | Put images here. `portrait.jpg` is the round photo at the top; other photos fill the gallery. |
 | `CNAME` | Tells GitHub Pages the site's domain. Leave it as is. |
+| `sitemap.xml` | List of pages for Google. Add a `<url>` block when a section becomes its own page. |
+| `robots.txt` | Lets search engines crawl everything and points them to the sitemap. |
 | `.nojekyll` | Tells GitHub to serve the files as they are. Leave it as is. |
 
 ## Editing
@@ -68,6 +70,29 @@ Back in repo **Settings → Pages**:
    certificate: wait up to an hour and reload.
 
 Both `johncoolidgehurd.com` and `www.johncoolidgehurd.com` will then open the site.
+
+### Redirects (http → https, www → no www)
+GitHub Pages ignores `.htaccess`, so these are handled by settings instead:
+
+- **www → johncoolidgehurd.com (301):** automatic, because `CNAME` holds the bare domain and DNS has the
+  `www` CNAME to `lymanhurd.github.io`.
+- **http → https (301):** the **Enforce HTTPS** box above.
+
+Check with `curl -sI http://www.johncoolidgehurd.com`: it should answer `301` with
+`Location: https://johncoolidgehurd.com/`.
+
+## Search engines
+
+- **Google Search Console:** add `johncoolidgehurd.com` as a *Domain* property at
+  <https://search.google.com/search-console>, verify it with the TXT record it gives you (add it in
+  Squarespace DNS like the records above), then under **Sitemaps** submit `sitemap.xml`. Use
+  **URL Inspection → Request indexing** on the home page to speed up the first crawl.
+- **Bing Webmaster Tools** (also feeds DuckDuckGo and Yahoo): <https://www.bing.com/webmasters> can import
+  the site straight from Search Console.
+- **Links help most.** A link to the site from the Trinity College In Memoriam page, the funeral home
+  tribute wall, or family social media posts does more for ranking than anything on the page itself.
+- When you add or change a page, update its `<lastmod>` date in `sitemap.xml`. A new page should also get
+  its own `<title>`, `<meta name="description">` and `<link rel="canonical">`, copied from `index.html`.
 
 ### Checking DNS
 From a terminal: `dig johncoolidgehurd.com +short` should list the four `185.199.x.153` addresses, and
