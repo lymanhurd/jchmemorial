@@ -72,39 +72,45 @@
 </head>
 <body>
 
+  <a class="skip-link" href="#main">Skip to main content</a>
+
   <!--
     HOW TO EDIT THIS PAGE
     - Text: change anything between the tags, e.g. <p>your words here</p>.
     - Photos: put image files in the "photos" folder, then change the
       src="photos/..." lines in the Photos section below.
     - Anything marked [like this] is a placeholder waiting for real content.
+    - Every photo needs alt text: a short description of what the photo shows,
+      for people using screen readers. See "Alt text for photos" in README.md.
   -->
 
   <header class="hero">
     <!-- Replace with a portrait: put the file in photos/ and keep the name, or change it here. -->
     <div class="portrait">
-      <img src="photos/portrait.jpg" width="800" height="800" alt="Portrait of John Coolidge Hurd"
+      <img src="photos/portrait.jpg" width="800" height="800" alt="John Coolidge Hurd smiling, with white hair, a white beard and wire-rimmed glasses"
            onerror="this.parentElement.classList.add('empty'); this.remove();">
     </div>
     <p class="eyebrow">In loving memory</p>
     <h1>John Coolidge Hurd</h1>
     <p class="dates">March 26, 1928 &ndash; October 26, 2025</p>
-    <blockquote class="epigraph">
-      <p>&ldquo;And now these three remain: faith, hope and love. But the greatest of these is love.&rdquo;</p>
-      <cite>1 Corinthians 13:13 (NIV)</cite>
-    </blockquote>
+    <figure class="epigraph">
+      <blockquote>
+        <p>&ldquo;And now these three remain: faith, hope and love. But the greatest of these is love.&rdquo;</p>
+      </blockquote>
+      <figcaption><cite>1 Corinthians 13:13 (NIV)</cite></figcaption>
+    </figure>
   </header>
 
-  <nav class="site-nav" aria-label="Sections">
+  <nav class="site-nav" aria-label="Page sections">
     <a href="#life">His life</a>
     <a href="#work">His work</a>
     <a href="#photos">Photos</a>
   </nav>
 
-  <main>
+  <main id="main" tabindex="-1">
 
-    <section id="life">
-      <h2>His life</h2>
+    <section id="life" aria-labelledby="life-heading">
+      <h2 id="life-heading">His life</h2>
       <p>The Rev. Dr. John Coolidge Hurd Jr. was born in Boston, Massachusetts, on March 26, 1928.
         He was a descendant of John and Mary Coolidge, who settled in Watertown, Massachusetts, in 1630.</p>
       <p>He studied chemistry at Harvard University (B.S., 1949), then theology at the Episcopal
@@ -133,8 +139,8 @@
       <!-- Add more here: stories, how family and friends remember him. -->
     </section>
 
-    <section id="work">
-      <h2>His work</h2>
+    <section id="work" aria-labelledby="work-heading">
+      <h2 id="work-heading">His work</h2>
       <p>John was a New Testament scholar, best known for his work on the letters of Paul, and a
         pioneer of computer-assisted research in the humanities. He developed <em>Greek Tutor</em>,
         computer programs for teaching elementary Greek, for which the Association of Theological
@@ -166,30 +172,33 @@
       <ul class="works">
         <li><a href="https://www.trinity.utoronto.ca/discover/news/item/in-memoriam-john-coolidge-hurd/">In Memoriam</a>, Trinity College</li>
         <li><a href="https://www.humphreymiles.com/obituaries/Rev-Dr-John-Coolidge-Hurd?obId=46728528">Obituary and tribute wall</a>, Humphrey Funeral Home A.W. Miles</li>
-        <li><a href="https://coolidgefoundation.org/wp-content/uploads/2022/03/Descendants-of-John-and-Mary-Coolidge-of-Watertown-Massachusetts-1630.pdf"><cite>Descendants of John and Mary Coolidge of Watertown, Massachusetts, 1630</cite></a> (PDF)</li>
+        <li><a href="https://coolidgefoundation.org/wp-content/uploads/2022/03/Descendants-of-John-and-Mary-Coolidge-of-Watertown-Massachusetts-1630.pdf"><cite>Descendants of John and Mary Coolidge of Watertown, Massachusetts, 1630</cite> (PDF)</a></li>
       </ul>
     </section>
 
-    <section id="photos">
-      <h2>Photos</h2>
+    <section id="photos" aria-labelledby="photos-heading">
+      <h2 id="photos-heading">Photos</h2>
       <!--
         To add a photo, copy one <figure> block and change the file name and caption.
         Photos look best at about 1600 pixels wide or smaller.
       -->
       <div class="gallery">
         <figure>
-          <img src="photos/rom-volunteer.jpg" width="1205" height="1600" alt="John, smiling, in a red Royal Ontario Museum volunteer vest beside a marble statue in the museum's Greek gallery" loading="lazy"
+          <img src="photos/rom-volunteer.jpg" width="1205" height="1600" alt="John, smiling, in a red Royal Ontario Museum volunteer vest, standing beside a marble statue of a boy, with display cases of ancient Greek pottery behind him" loading="lazy"
                onerror="this.parentElement.classList.add('empty'); this.remove();">
           <figcaption>A gallery interpreter in the Greek Gallery at the Royal Ontario Museum, Toronto<span class="credit">Photo: Lyman Hurd</span></figcaption>
         </figure>
         <figure>
-          <img src="photos/squam-lake.jpg" width="1600" height="1205" alt="John at the wheel of his boat on Squam Lake at sunset, wearing a baseball cap, with hills across the water" loading="lazy"
+          <img src="photos/squam-lake.jpg" width="1600" height="1205" alt="John, smiling, seated at the wheel of a canopied boat at sunset, wearing a baseball cap and a blue shirt, with the lake and wooded hills behind him" loading="lazy"
                onerror="this.parentElement.classList.add('empty'); this.remove();">
           <figcaption>At the wheel of his boat on Squam Lake, Holderness, New Hampshire<span class="credit">Photo: Lyman Hurd</span></figcaption>
         </figure>
-        <!-- Template for another photo: copy this block out of the comment and change the file name, description and caption.
+        <!-- Template for another photo: copy this block out of the comment and change the file name,
+             the width and height (the photo's size in pixels), the alt text and the caption.
+             Alt text says what the photo shows, in a sentence, without repeating the caption
+             and without starting "Photo of". See README.md.
         <figure>
-          <img src="photos/FILE-NAME.jpg" alt="[Describe the photo]" loading="lazy"
+          <img src="photos/FILE-NAME.jpg" width="1600" height="1200" alt="[Describe what the photo shows]" loading="lazy"
                onerror="this.parentElement.classList.add('empty'); this.remove();">
           <figcaption>[Caption, place, year]<span class="credit">Photo: [Name]</span></figcaption>
         </figure>
