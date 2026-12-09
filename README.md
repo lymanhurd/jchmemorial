@@ -12,7 +12,7 @@ usually within a minute or two of a push.
 | --- | --- |
 | `index.html` | The page itself: his life, his work and photos. Placeholders are marked `[like this]`. |
 | `style.css` | Colors, fonts and layout. The colors are at the top. |
-| `photos/` | Put images here. `portrait.jpg` is the round photo at the top; other photos fill the gallery. |
+| `photos/` | Put images here. `portrait.jpg` is the round photo at the top; other photos fill the gallery. Each needs alt text (see [Accessibility](#accessibility)). |
 | `CNAME` | Tells GitHub Pages the site's domain. Leave it as is. |
 | `sitemap.xml` | List of pages for Google. Add a `<url>` block when a section becomes its own page. |
 | `robots.txt` | Lets search engines crawl everything and points them to the sitemap. |
@@ -26,6 +26,55 @@ usually within a minute or two of a push.
 
 Keep photos to about 1600 pixels wide or smaller so the page loads quickly. A missing photo shows a
 quiet "Photo to come" box instead of a broken image.
+
+## Accessibility
+
+The site aims to meet [WCAG 2.1 level AA](https://www.w3.org/WAI/WCAG21/quickref/)
+so that everyone, including people who use screen readers, keyboards or zoom, can read it. What is in place:
+
+- `lang="en"` on the page, so screen readers use the right voice.
+- A **Skip to main content** link, the first thing the Tab key reaches.
+- Landmarks (header, navigation, main, footer) and labelled sections, so screen-reader users can jump
+  between parts of the page. Headings run in order: one `h1` (his name), `h2` for each section,
+  `h3` inside a section. Keep that order when adding sections.
+- A visible outline around links reached with the keyboard.
+- Text colors that meet AA contrast against the background. If you change a color at the top of
+  `style.css`, check it at <https://webaim.org/resources/contrastchecker/> (at least 4.5:1 for text).
+- No smooth scrolling for visitors who have turned on "reduce motion" on their device.
+- Text that reflows instead of scrolling sideways at 400% zoom or on a narrow phone.
+
+### Alt text for photos
+
+Every `<img>` needs an `alt` attribute. Screen readers read it aloud in place of the photo, and it shows
+if the photo fails to load.
+
+- **Describe what the photo shows,** in one sentence, as you would to someone on the phone: who, doing
+  what, where, and anything that matters about the setting. Example:
+  `alt="John, smiling, seated at the wheel of a canopied boat at sunset, wearing a baseball cap and a blue shirt, with the lake and wooded hills behind him"`.
+- **Don't start with "Photo of" or "Image of".** Screen readers already announce that it is an image.
+- **Don't repeat the caption.** The `<figcaption>` is read too, so put the place and date there and the
+  visual description in `alt`.
+- **Name people only when you know who they are.** Use first names the way the page does ("John",
+  "Helen"). For other people, say "a friend", "two grandchildren", and so on, unless the family wants
+  them named.
+- **Read out any text in the photo that matters,** such as a sign or a book title.
+- **Keep it under about 150 characters** where you can. For a photo that needs more, put the extra in
+  the caption.
+- **Purely decorative images** (a border, a flourish) get an empty `alt=""` so screen readers skip them.
+  A photo of John is never decorative.
+- **Include `width` and `height`** (the photo's size in pixels) so the page does not jump while it loads.
+
+When you add a photo, copy the template at the bottom of the Photos section in `index.html`.
+
+### Checking
+
+- **Keyboard:** press Tab from the top of the page. The skip link should appear first, then each link
+  in order, each with an outline.
+- **Screen reader:** VoiceOver on a Mac (Cmd+F5) or iPhone, or the free NVDA on Windows. Listen to the
+  photos and check the alt text makes sense without seeing them.
+- **Automated:** the free [WAVE](https://wave.webaim.org/) checker, or Lighthouse in Chrome's
+  developer tools (Accessibility score).
+- **Zoom:** zoom the browser to 400%. Everything should still be readable without sideways scrolling.
 
 ## Connecting the domain (Squarespace DNS)
 

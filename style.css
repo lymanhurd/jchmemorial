@@ -2,10 +2,11 @@
 :root {
   --paper: #faf8f4;
   --ink: #2b2a28;
-  --muted: #6d6860;
+  --muted: #625d55; /* darkened so small text meets WCAG AA contrast on --placeholder too */
   --rule: #ddd6ca;
   --accent: #6b5a43;
   --placeholder: #ece7de;
+  --focus: #6b5a43;
   --heading-font: "Cormorant Garamond", Georgia, serif;
   --body-font: "Source Serif 4", Georgia, serif;
 }
@@ -14,6 +15,16 @@
 
 html { scroll-behavior: smooth; }
 
+/* Turn off smooth scrolling for people who have asked their device to reduce motion. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 body {
   margin: 0;
   background: var(--paper);
@@ -21,7 +32,36 @@ body {
   font-family: var(--body-font);
   font-size: 1.125rem;
   line-height: 1.7;
+  /* Long words and web addresses wrap instead of forcing sideways scrolling when zoomed in. */
+  overflow-wrap: break-word;
 }
+
+/* Accessibility: a "Skip to main content" link, visible only when reached with the Tab key. */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -10rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 1rem;
+  text-decoration: underline;
+}
+.skip-link:focus { top: 1rem; }
+
+/* Accessibility: a clear outline around whatever the keyboard is on. */
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.skip-link:focus-visible { outline-color: var(--paper); outline-offset: -5px; }
+main:focus { outline: none; }
+
+/* Keep a little room above a section when a link jumps to it. */
+[id] { scroll-margin-top: 1rem; }
 
 /* Header */
 .hero {
@@ -58,7 +98,9 @@ h1 {
   margin: 1.75rem auto 0;
   color: var(--accent);
 }
+.epigraph blockquote { margin: 0; }
 .epigraph p { margin: 0; font-style: italic; }
+.epigraph figcaption { margin: 0; text-align: center; }
 .epigraph cite {
   display: block;
   margin-top: 0.5rem;
@@ -85,7 +127,8 @@ h1 {
   letter-spacing: 0.15em;
   text-transform: uppercase;
 }
-.site-nav a:hover { color: var(--accent); }
+.site-nav a:hover,
+.site-nav a:focus-visible { color: var(--accent); text-decoration: underline; }
 
 /* Sections */
 main { max-width: 44rem; margin: 0 auto; padding: 0 1rem; }
@@ -109,7 +152,8 @@ h2::after {
 /* Photos */
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  /* min(...) keeps one column from overflowing on narrow screens or at high zoom. */
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
   gap: 2rem 1.5rem;
   align-items: start;
 }
@@ -157,9 +201,16 @@ h3 {
 }
 .works { padding-left: 1.25rem; }
 .works li { margin-bottom: 0.4rem; }
-main a { color: var(--accent); }
+main a { color: var(--accent); text-underline-offset: 0.15em; }
+main a:hover { text-decoration-thickness: 2px; }
 .credit {
   display: block;
   font-size: 0.8rem;
   font-style: italic;
+}
+
+/* Windows High Contrast and other forced-color modes: keep the focus outline visible. */
+@media (forced-colors: active) {
+  a:focus-visible, [tabindex]:focus-visible { outline-color: Highlight; }
+  h2::after { background: CanvasText; }
 }
