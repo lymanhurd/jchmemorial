@@ -146,3 +146,16 @@ Check with `curl -sI http://www.johncoolidgehurd.com`: it should answer `301` wi
 ### Checking DNS
 From a terminal: `dig johncoolidgehurd.com +short` should list the four `185.199.x.153` addresses, and
 `dig www.johncoolidgehurd.com +short` should show `lymanhurd.github.io`.
+
+## Analytics (Umami)
+
+`index.html` loads [Umami](https://umami.is) in its `<head>`. Umami sets no cookies and collects no
+personal data, so no cookie banner is needed.
+
+- **Website ID:** in Umami Cloud (<https://cloud.umami.is>) open **Settings → Websites**, click **Edit**
+  next to johncoolidgehurd.com, and copy the **Website ID** (a UUID). Paste it into `data-website-id` in
+  `index.html`, replacing `REPLACE-WITH-UMAMI-WEBSITE-ID`. The **Tracking code** tab shows the same snippet.
+- **New pages:** copy the same `<script defer src="https://cloud.umami.is/script.js" ...>` tag into the
+  `<head>` of every new page, with the same website ID.
+- `data-domains="johncoolidgehurd.com"` means visits are only counted on the live site, not when you open
+  the files locally or on a preview URL. If you self-host Umami, change `src` to your server's `script.js`.
